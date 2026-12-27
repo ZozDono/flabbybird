@@ -30,3 +30,15 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: pages-${{ github.run_attempt }}
+      - name: Verify public game and version
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL "$SITE?release=$GITHUB_SHA" | grep -Fq "v1.0.$GITHUB_RUN_NUMBER+${GITHUB_SHA:0:7}" && curl -fsSL "${SITE}game.js" | grep -Fq WebGLRenderer; then
+              echo "Verified $SITE"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
