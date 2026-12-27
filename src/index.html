@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#362469"><title>Flabby Bird</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="192.png">
+<style>
+body{margin:0;overflow:hidden;touch-action:none;user-select:none;background:linear-gradient(#392575,#9450bc 33%,#fc8a9a 62%,#ffdb92 80%);font:900 16px system-ui;color:white;text-align:center}
+canvas{display:block}header,main,footer,#score{position:absolute;left:0;right:0}
+header{top:max(18px,env(safe-area-inset-top));display:flex;justify-content:space-between;padding:0 5%;align-items:center;z-index:2}
+button,b{font:inherit;color:white;background:#24184899;border:1px solid #ffffff47;border-radius:28px;padding:12px 18px;cursor:pointer}
+b{letter-spacing:2px;font-size:13px}i{color:#ffdb56;font-style:normal}
+main{top:26%;transform:translateY(-50%) rotate(-5deg);font-size:min(16vw,10vh);line-height:.86;letter-spacing:-.06em;font-weight:1000;text-shadow:0 .07em #3b195d,0 .12em #3b195d;-webkit-text-stroke:.065em #3b195d;paint-order:stroke fill}
+footer{bottom:22%;font-size:min(5vw,4vh)}
+#play{background:#ffdf67;color:#331956;box-shadow:0 6px #ea774a,0 10px #371958;padding:.8em 2em;border:3px solid #371958;letter-spacing:1px}
+small{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));right:16px;font-size:11px;color:#fffd}
+#score{top:9%;font-size:8vh;text-shadow:0 4px #382061}
+</style>
+<header><b>★ BEST <i id="best">0</i></b><button id="pause" hidden aria-label="Pause">Ⅱ</button></header>
+<div id="score" hidden>0</div><main>FLABBY<br><i>BIRD</i></main>
+<footer><button id="play">TAP TO FLY</button></footer><small>vVERSION</small>
+<script type="module" src="game.js"></script></html>
